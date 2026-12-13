@@ -7,6 +7,7 @@ A collection of reusable agent skills for software testing and quality engineeri
 | Skill | Purpose |
 | --- | --- |
 | [api-test-aca-standards](skills/api-test-aca-standards/SKILL.md) | Generate, refactor, and review Playwright API tests using TypeScript and API Client Architecture (ACA). |
+| [gherkin-qa-design](skills/gherkin-qa-design/SKILL.md) | Design declarative Gherkin from business requirements or review existing scenarios for gaps, duplicates, unsupported expectations, and unclear wording. |
 
 ## Installation
 
@@ -15,15 +16,19 @@ Once published to GitHub, replace `OWNER` with your account or organization:
 ```sh
 npx skills add OWNER/qa-skills
 npx skills add OWNER/qa-skills --skill api-test-aca-standards
+npx skills add OWNER/qa-skills --skill gherkin-qa-design
 ```
 
 From a local clone, run from this repository's root:
 
 ```sh
 npx skills add . --skill api-test-aca-standards
+npx skills add . --skill gherkin-qa-design
 ```
 
 ## Usage
+
+### API Test ACA Standards
 
 Ask your coding agent to generate API tests, migrate existing API tests, or review ACA compliance. For explicit activation, ask it to use `api-test-aca-standards`.
 
@@ -31,7 +36,15 @@ Example: “Use api-test-aca-standards to automate POST /users based on the supp
 
 The skill does not install Playwright or AJV in target projects. It instructs the agent to inspect the target repository, reuse its implementation, and report missing prerequisites.
 
-Each skill is self-contained. Supporting references and examples are loaded on demand. Example code is illustrative and must be adapted to the target API.
+### Gherkin QA Design
 
+- **Design:** “Use gherkin-qa-design to derive examples from this ticket. Link each scenario to its rules and flag open questions.”
+- **Review:** “Use gherkin-qa-design to check these scenarios against the acceptance criteria. Report findings only.”
+
+For either mode, specify manual testing, automation, or both if you need execution guidance. See the [coupon example](skills/gherkin-qa-design/assets/coupon-example.md) for both modes.
+
+## Supporting material
+
+Each skill is self-contained. Supporting references and examples are loaded on demand. Adapt examples to the target project's requirements and conventions.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
