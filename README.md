@@ -8,6 +8,7 @@ A collection of reusable agent skills for software testing and quality engineeri
 | --- | --- |
 | [api-test-aca-standards](skills/api-test-aca-standards/SKILL.md) | Generate, refactor, and review Playwright API tests using TypeScript and API Client Architecture (ACA). |
 | [gherkin-qa-design](skills/gherkin-qa-design/SKILL.md) | Design declarative Gherkin from business requirements or review existing scenarios for gaps, duplicates, unsupported expectations, and unclear wording. |
+| [test-case-qa-design](skills/test-case-qa-design/SKILL.md) | Design or review step-by-step test cases with an observable expected result for each action. |
 
 ## Installation
 
@@ -17,6 +18,7 @@ Once published to GitHub, replace `OWNER` with your account or organization:
 npx skills add OWNER/qa-skills
 npx skills add OWNER/qa-skills --skill api-test-aca-standards
 npx skills add OWNER/qa-skills --skill gherkin-qa-design
+npx skills add OWNER/qa-skills --skill test-case-qa-design
 ```
 
 From a local clone, run from this repository's root:
@@ -24,6 +26,7 @@ From a local clone, run from this repository's root:
 ```sh
 npx skills add . --skill api-test-aca-standards
 npx skills add . --skill gherkin-qa-design
+npx skills add . --skill test-case-qa-design
 ```
 
 ## Usage
@@ -42,6 +45,15 @@ The skill does not install Playwright or AJV in target projects. It instructs th
 - **Review:** “Use gherkin-qa-design to check these scenarios against the acceptance criteria. Report findings only.”
 
 For either mode, specify manual testing, automation, or both if you need execution guidance. See the [coupon example](skills/gherkin-qa-design/assets/coupon-example.md) for both modes.
+
+### Test Case QA Design
+
+Use this skill for an execution sequence in a **Step | Expected result** table. Use `gherkin-qa-design` for declarative Given/When/Then examples.
+
+- **Design:** “Use test-case-qa-design to write test cases for this ticket. Include preconditions, test data, and the expected result of each step.”
+- **Review:** “Use test-case-qa-design to check these cases against the acceptance criteria. Cite the case and step for each finding.”
+
+See the [food ordering example](skills/test-case-qa-design/assets/food-order-example.md) for a successful order, a rejected submission, and a review.
 
 ## Supporting material
 
