@@ -12,13 +12,11 @@ A collection of reusable agent skills for software testing and quality engineeri
 
 ## Installation
 
-Once published to GitHub, replace `OWNER` with your account or organization:
-
 ```sh
-npx skills add OWNER/qa-skills
-npx skills add OWNER/qa-skills --skill api-test-aca-standards
-npx skills add OWNER/qa-skills --skill gherkin-qa-design
-npx skills add OWNER/qa-skills --skill test-case-qa-design
+npx skills add RodrigoOBC/qa-skills
+npx skills add RodrigoOBC/qa-skills --skill api-test-aca-standards
+npx skills add RodrigoOBC/qa-skills --skill gherkin-qa-design
+npx skills add RodrigoOBC/qa-skills --skill test-case-qa-design
 ```
 
 From a local clone, run from this repository's root:
@@ -58,5 +56,9 @@ See the [food ordering example](skills/test-case-qa-design/assets/food-order-exa
 ## Supporting material
 
 Each skill is self-contained. Supporting references and examples are loaded on demand. Adapt examples to the target project's requirements and conventions.
+
+## Security
+
+Please review the [Security Policy](SECURITY.md) before reporting a vulnerability.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
