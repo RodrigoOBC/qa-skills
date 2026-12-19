@@ -9,6 +9,8 @@ A collection of reusable agent skills for software testing and quality engineeri
 | [api-test-aca-standards](skills/api-test-aca-standards/SKILL.md) | Generate, refactor, and review Playwright API tests using TypeScript and API Client Architecture (ACA). |
 | [gherkin-qa-design](skills/gherkin-qa-design/SKILL.md) | Design declarative Gherkin from business requirements or review existing scenarios for gaps, duplicates, unsupported expectations, and unclear wording. |
 | [test-case-qa-design](skills/test-case-qa-design/SKILL.md) | Design or review step-by-step test cases with an observable expected result for each action. |
+| [playwright-pom-standards](skills/playwright-pom-standards/SKILL.md) | Generate or review Playwright TypeScript UI tests with page-owned locators and workflows (POM). |
+| [playwright-cpom-standards](skills/playwright-cpom-standards/SKILL.md) | Generate or review Playwright TypeScript UI tests with reusable, scoped UI components composed by Page Objects (CPOM). |
 
 ## Installation
 
@@ -17,6 +19,8 @@ npx skills add RodrigoOBC/qa-skills
 npx skills add RodrigoOBC/qa-skills --skill api-test-aca-standards
 npx skills add RodrigoOBC/qa-skills --skill gherkin-qa-design
 npx skills add RodrigoOBC/qa-skills --skill test-case-qa-design
+npx skills add RodrigoOBC/qa-skills --skill playwright-pom-standards
+npx skills add RodrigoOBC/qa-skills --skill playwright-cpom-standards
 ```
 
 From a local clone, run from this repository's root:
@@ -25,6 +29,8 @@ From a local clone, run from this repository's root:
 npx skills add . --skill api-test-aca-standards
 npx skills add . --skill gherkin-qa-design
 npx skills add . --skill test-case-qa-design
+npx skills add . --skill playwright-pom-standards
+npx skills add . --skill playwright-cpom-standards
 ```
 
 ## Usage
@@ -52,6 +58,13 @@ Use this skill for an execution sequence in a **Step | Expected result** table. 
 - **Review:** “Use test-case-qa-design to check these cases against the acceptance criteria. Cite the case and step for each finding.”
 
 See the [food ordering example](skills/test-case-qa-design/assets/food-order-example.md) for a successful order, a rejected submission, and a review.
+
+### Playwright UI: POM or CPOM
+
+- **POM:** start here when locators and interactions naturally belong to one page. Example: “Use playwright-pom-standards to automate this recorded task-filter flow.”
+- **CPOM:** use it when cohesive widgets are reused or need their own interaction boundary. Example: “Use playwright-cpom-standards to automate this recorded flow and reuse the existing filter panel component.”
+
+Use one architecture per change, following the target suite. Both skills separate flow validation from maintainable implementation and keep assertions in specs. Compare the same scenario in [POM](skills/playwright-pom-standards/assets/task-filter-example.md) and [CPOM](skills/playwright-cpom-standards/assets/task-filter-example.md).
 
 ## Supporting material
 
