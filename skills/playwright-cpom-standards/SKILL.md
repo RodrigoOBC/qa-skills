@@ -16,10 +16,23 @@ Use this architecture only when requested or supported by the target project. If
 - **Specs** own intent, orchestration, and assertions. Call Page Object methods; put Playwright web-first assertions in the spec. Expose an observation as a read-only locator or method from the Page Object, rather than rebuilding its selector in the test. Do not put assertions in components or pages.
 - Declare stable locators in constructors. For data-dependent lookup, derive a scoped match from a constructor-owned locator instead of introducing a new selector inside the spec. Prefer accessible role/name and labels; use existing test IDs where appropriate. Never persist transient CLI element references.
 
+## Environment settings
+
+- When environment variables are needed for the Playwright suite, reuse its existing central settings module. If there is none, create `config/settings.ts` by default. Read and map all variables used by the suite in that one module and export one typed, read-only `settings` instance. Preserve existing variable names and the repository's configuration conventions.
+- Import `settings` in Playwright config, setup, or fixtures. Pass values or dependencies into Page Objects and components as needed. Do not scatter `process.env` reads or env-file loaders across specs, Page Objects, components, or fixtures.
+- Use the existing loading mechanism. If the project already uses `dotenv` and needs local env-file loading, initialize it once in the settings module without overriding injected CI/shell values. Adapt path resolution to ESM or CommonJS; do not add `dotenv` if the runtime or project already injects configuration.
+- Validate required values at the boundary where they become necessary; report the missing key name, never the value. Do not silently replace missing URLs or credentials with `''`. Keep optional or flow-specific keys from blocking unrelated runs. See [the settings example](assets/settings-example.md).
+
+## Repository context
+
+- Before changing tests, read the target repository's `CONTEXT.md` if it exists, alongside its instructions. Treat it as a handoff, not as a substitute for verified code or user requirements.
+- After implementation and validation, update the existing `CONTEXT.md` or create one at the target repository root if none exists, unless repository rules or the user say otherwise. Preserve existing useful content and update stale entries rather than appending a run log. For review-only work, report suggestions without editing.
+- Record durable information useful to the next agent: architecture decisions, reusable Pages/components/fixtures and where they live, test commands, environment variable **names and purposes**, and known constraints or verified gotchas. Do not store secrets, actual credentials, auth state, sensitive data, or environment-specific values. Label unresolved constraints rather than recording them as facts.
+
 ## Workflow
 
 ### 1. Discover the target and reuse what exists
-- Read target repository instructions, Playwright and TypeScript configs, package scripts, relevant specs, Page Objects, components, fixtures, and any supplied recordings in `playwright-cli/`. Adapt to established directories; do not build a second test tree.
+- Read target repository instructions, the existing `CONTEXT.md`, Playwright and TypeScript configs, package scripts, relevant specs, Page Objects, components, fixtures, and any supplied recordings in `playwright-cli/`. Adapt to established directories; do not build a second test tree.
 - Identify the scenario, allowed environment, starting state, data, and observable outcome from the request and available evidence. A recording shows what happened, not what should happen. Ask when a missing requirement could change the assertion.
 - Extend the relevant spec and reuse a recording where it matches the scenario. If a reusable YAML flow is requested and no equivalent exists, use the project's format under `playwright-cli/<entity>_<action>.yml` (or its established path). Store only sanitized steps; do not assume a YAML note is native executable CLI output.
 
