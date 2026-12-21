@@ -16,6 +16,22 @@ Use this architecture only when requested or supported by the target project. If
 - **Specs** own intent, orchestration, and assertions. Call Page Object methods; put Playwright web-first assertions in the spec. Expose an observation as a read-only locator or method from the Page Object, rather than rebuilding its selector in the test. Do not put assertions in components or pages.
 - Declare stable locators in constructors. For data-dependent lookup, derive a scoped match from a constructor-owned locator instead of introducing a new selector inside the spec. Prefer accessible role/name and labels; use existing test IDs where appropriate. Never persist transient CLI element references.
 
+## Best practices and bad practices
+
+| Best practice | Bad practice to avoid |
+| --- | --- |
+| Model a cohesive UI region with a component when it has meaningful behavior or reuse. Let the Page Object select and inject its root. | Wrap every button and input, or make a component reach into its owning Page Object or accept the whole `Page` to find its own root. |
+| Resolve descendants within the component root. If two dialogs contain `Save`, scope the button to the intended dialog. | Use a page-wide lookup, `first()`, or a positional index to silence ambiguity instead of identifying the correct instance. |
+| Reuse the same component class across screens. Let each Page Object compose it and expose a screen-level action such as `filterByStatus('Done')`. | Duplicate a filter implementation per screen, import a second Page Object for its widget, or make a spec orchestrate component internals. |
+| Prefer locators users can recognize: `getByRole` with an accessible name, `getByLabel`, or a stable test ID agreed with the project. | Copy transient recording references or rely on DOM depth, CSS classes, XPath, or row position when a stable locator exists. |
+| Assert the user-visible result in the spec with web-first assertions such as `await expect(results).toContainText(taskName)`. | Treat a successful click as proof of the outcome, put `expect` in an object, or assert a one-time `isVisible()` snapshot. |
+| Use isolated fixture data and let Playwright wait on observable state. If a targeted event wait is needed, start it before the action. | Use `waitForTimeout`, force clicks to conceal a readiness problem, or depend on another test having run first. |
+| Name tests after the behavior and expected outcome, for example `shows only completed tasks when filtering by Done`. | Use vague names such as `tests the filter` that give no clue what a failure means. |
+| Make tests safe to rerun with fresh or reset test-owned data. For example, create a unique record per run and clean up only what the test created. | Rely on a record or state left by a previous run, or reuse fixed identifiers that can collide on retries. |
+| Use the project's Page Object class pattern to encapsulate a screen. Use object literals for data, options, and mappings. | Use an ad hoc object literal as a substitute for a Page Object that owns screen locators or actions. |
+
+See [Playwright best practices](https://playwright.dev/docs/best-practices) for the runner-level guidance. The object boundaries above are specific to this skill.
+
 ## Environment settings
 
 - When environment variables are needed for the Playwright suite, reuse its existing central settings module. If there is none, create `config/settings.ts` by default. Read and map all variables used by the suite in that one module and export one typed, read-only `settings` instance. Preserve existing variable names and the repository's configuration conventions.
@@ -34,7 +50,7 @@ Use this architecture only when requested or supported by the target project. If
 ### 1. Discover the target and reuse what exists
 - Read target repository instructions, the existing `CONTEXT.md`, Playwright and TypeScript configs, package scripts, relevant specs, Page Objects, components, fixtures, and any supplied recordings in `playwright-cli/`. Adapt to established directories; do not build a second test tree.
 - Identify the scenario, allowed environment, starting state, data, and observable outcome from the request and available evidence. A recording shows what happened, not what should happen. Ask when a missing requirement could change the assertion.
-- Extend the relevant spec and reuse a recording where it matches the scenario. If a reusable YAML flow is requested and no equivalent exists, use the project's format under `playwright-cli/<entity>_<action>.yml` (or its established path). Store only sanitized steps; do not assume a YAML note is native executable CLI output.
+- Extend a spec for the same feature when it can safely cover the scenario. Create a spec, Page Object, Component, or fixture only when no existing one can be reused or safely extended. Follow the repository's actual paths, not a fixed test directory. Reuse a recording where it matches the scenario. If a reusable YAML flow is requested and no equivalent exists, use the project's format under `playwright-cli/<entity>_<action>.yml` (or its established path). Store only sanitized steps; do not assume a YAML note is native executable CLI output.
 
 ### 2. Validate the flow before structuring it
 - If the flow is new or unverified, use the supplied Playwright CLI evidence, or capture/replay it with the authorized test browser. When a runnable spike is needed, use an ignored `.playwright-temp/` workspace or a temporary directory outside the repository. Keep it out of the official suite, and delete only the spike files you created after validation. Do not modify permanent discovery config just to run a spike.
@@ -42,9 +58,15 @@ Use this architecture only when requested or supported by the target project. If
 - Never open `.env`, print environment variables, log credentials, or commit auth state. Use environment/fixture injection or the project's approved login workflow. If using a supplied or Playwright CLI-captured `storageState`, keep it out of Git in an existing ignored auth directory (for example, `playwright-cli/auth/` only after checking it is ignored). Do not embed tokens, cookies, or real identities in YAML or examples.
 
 ### 3. Build and check the final spec
-1. Implement the smallest necessary component interactions, then compose them in Page Objects.
-2. Reuse fixtures for setup and data. Write the spec around an observable expected result. Do not copy recorded selectors or direct browser interactions wholesale into the spec.
+1. Put interactions that belong to a cohesive reusable UI region in a scoped Component, then compose it in the Page Object. Keep screen-specific interactions in the Page Object. Extend existing objects first.
+2. Reuse fixtures for setup and test data. Translate recorded interactions into object methods; never paste raw CLI output into the final spec. Keep scenario orchestration, fixture usage, Page Object calls, and assertions in the spec. Do not rebuild selectors or perform UI actions directly there.
 3. Prefer Playwright auto-waiting and web-first assertions. Use a targeted URL or response wait only when it is necessary for the behavior; register any one-shot wait before the action. No arbitrary sleeps, forced clicks as a workaround, `test.only`, test order dependencies, or hardcoded secrets.
 4. Run the project's targeted test command in the authorized environment, plus lint/typecheck where available. Do not introduce dependencies or modify CI solely to validate a sample. Report what changed, what was reused, the commands and results, and what remains unverified.
+
+### 4. Self-review before reporting
+
+- Check the diff for duplicate specs, components, Page Objects, and fixtures.
+- Verify that selectors stay with the Page Object or scoped Component that owns them.
+- Confirm that the final assertion proves the requested user-visible outcome. If the targeted run was blocked, report the reason and what remains unverified.
 
 For a side-by-side-ready example scenario, see [the task-filter example](assets/task-filter-example.md). Its fictional UI is illustrative; verify the target application's names and behavior before reuse.
