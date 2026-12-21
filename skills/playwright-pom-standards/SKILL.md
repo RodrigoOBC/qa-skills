@@ -26,6 +26,9 @@ Use this architecture only when requested or supported by the target project. If
 | Prefer locators users can recognize: `getByRole` with an accessible name, `getByLabel`, or a stable test ID agreed with the project. | Copy transient recording references or rely on DOM depth, CSS classes, XPath, or row position when a stable locator exists. |
 | Assert the user-visible result in the spec with web-first assertions such as `await expect(results).toContainText(taskName)`. | Treat a successful click as proof of the outcome, put `expect` in an object, or assert a one-time `isVisible()` snapshot. |
 | Use isolated fixture data and let Playwright wait on observable state. If a targeted event wait is needed, start it before the action. | Use `waitForTimeout`, force clicks to conceal a readiness problem, or depend on another test having run first. |
+| Name tests after the behavior and expected outcome, for example `shows only completed tasks when filtering by Done`. | Use vague names such as `tests the filter` that give no clue what a failure means. |
+| Make tests safe to rerun with fresh or reset test-owned data. For example, create a unique record per run and clean up only what the test created. | Rely on a record or state left by a previous run, or reuse fixed identifiers that can collide on retries. |
+| Use the project's Page Object class pattern to encapsulate a screen. Use object literals for data, options, and mappings. | Use an ad hoc object literal as a substitute for a Page Object that owns screen locators or actions. |
 
 See [Playwright best practices](https://playwright.dev/docs/best-practices) for the runner-level guidance. The object boundaries above are specific to this skill.
 
