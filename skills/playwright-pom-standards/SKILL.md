@@ -16,6 +16,19 @@ Use this architecture only when requested or supported by the target project. If
 - **Specs** own intent, orchestration, and assertions. Call Page Object methods; put Playwright web-first assertions in the spec. Expose an observation as a read-only locator or method from the Page Object, rather than rebuilding its selector in the test. Do not put assertions in Page Objects.
 - Declare stable locators in constructors. For data-dependent lookup, derive a scoped match from a constructor-owned locator instead of introducing a new selector inside the spec. Prefer accessible role/name and labels; use existing test IDs where appropriate. Never persist transient CLI element references.
 
+## Best practices and bad practices
+
+| Best practice | Bad practice to avoid |
+| --- | --- |
+| Keep screen-specific selectors and actions in the Page Object. Use an intent-revealing method such as `filterByStatus('Done')`. | Rebuild selectors in specs or expose generic methods such as `clickBySelector(selector)` that make specs know the DOM. |
+| Reuse a Page Object or extend the method that already owns the flow. Keep an occasional page-local helper private. | Duplicate the same page or introduce a generic base class or component layer to save a few lines. |
+| Keep the scenario readable: the fixture prepares the data, the spec calls the page action, and the spec checks the resulting list. | Hide setup, multiple distinct business steps, and assertions in a single method such as `runFilterTest()`. |
+| Prefer locators users can recognize: `getByRole` with an accessible name, `getByLabel`, or a stable test ID agreed with the project. | Copy transient recording references or rely on DOM depth, CSS classes, XPath, or row position when a stable locator exists. |
+| Assert the user-visible result in the spec with web-first assertions such as `await expect(results).toContainText(taskName)`. | Treat a successful click as proof of the outcome, put `expect` in an object, or assert a one-time `isVisible()` snapshot. |
+| Use isolated fixture data and let Playwright wait on observable state. If a targeted event wait is needed, start it before the action. | Use `waitForTimeout`, force clicks to conceal a readiness problem, or depend on another test having run first. |
+
+See [Playwright best practices](https://playwright.dev/docs/best-practices) for the runner-level guidance. The object boundaries above are specific to this skill.
+
 ## Environment settings
 
 - When environment variables are needed for the Playwright suite, reuse its existing central settings module. If there is none, create `config/settings.ts` by default. Read and map all variables used by the suite in that one module and export one typed, read-only `settings` instance. Preserve existing variable names and the repository's configuration conventions.
