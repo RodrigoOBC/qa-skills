@@ -1,6 +1,5 @@
 # QA Skills
 
-[![Skill validation](https://github.com/RodrigoOBC/qa-skills/actions/workflows/validate-skills.yml/badge.svg?branch=main)](https://github.com/RodrigoOBC/qa-skills/actions/workflows/validate-skills.yml)
 [![Skill security scan](https://github.com/RodrigoOBC/qa-skills/actions/workflows/scan-skills.yml/badge.svg?branch=main)](https://github.com/RodrigoOBC/qa-skills/actions/workflows/scan-skills.yml)
 
 A collection of reusable agent skills for software testing and quality engineering.
@@ -83,17 +82,9 @@ Use this skill to review test automation changes before merging. It supports API
 
 Each skill is self-contained. Supporting references and examples are loaded on demand. Adapt examples to the target project's requirements and conventions.
 
-## Quality checks
-
-GitHub Actions runs on pull requests into main and pushes to main (plus CI development branches). The checks require no AI provider credentials or token budget.
-
-- **Structure:** the [Agent Skills reference validator](https://github.com/agentskills/agentskills/tree/main/skills-ref) checks skill metadata; a local script checks relative Markdown links.
-- **Examples:** extract the actual TypeScript snippets from the published ACA, POM and CPOM examples, type-check them and run smoke tests against a synthetic local API/UI. The mock is not a real application or an agent behavior evaluation.
-- **Security:** [Cisco Skill Scanner](https://github.com/cisco-ai-defense/skill-scanner) scans skill packages locally, with no LLM or cloud analyzers. High and critical findings fail the check; lower-severity findings are visible in the workflow log. Static findings need review, and a passing scan is not a security certification.
-
-See [validation instructions](validation/README.md) for local execution.
-
 ## Security
+
+GitHub Actions runs [Cisco Skill Scanner](https://github.com/cisco-ai-defense/skill-scanner) on pull requests into main and pushes to main (plus CI development branches). The scan uses local analyzers only, without AI provider credentials or token consumption. High and critical findings fail the check; lower-severity findings are visible in the workflow log. Findings require review, and a passing scan is not a security certification.
 
 Please review the [Security Policy](SECURITY.md) before reporting a vulnerability.
 
