@@ -11,6 +11,7 @@ A collection of reusable agent skills for software testing and quality engineeri
 | [test-case-qa-design](skills/test-case-qa-design/SKILL.md) | Design or review step-by-step test cases with an observable expected result for each action. |
 | [playwright-pom-standards](skills/playwright-pom-standards/SKILL.md) | Generate or review Playwright TypeScript UI tests with page-owned locators and workflows (POM). |
 | [playwright-cpom-standards](skills/playwright-cpom-standards/SKILL.md) | Generate or review Playwright TypeScript UI tests with reusable, scoped UI components composed by Page Objects (CPOM). |
+| [playwright-pr-review](skills/playwright-pr-review/SKILL.md) | Review Playwright API and UI test changes for coverage, correctness, reliability, architecture, and CI risks. |
 
 ## Installation
 
@@ -21,6 +22,7 @@ npx skills add RodrigoOBC/qa-skills --skill gherkin-qa-design
 npx skills add RodrigoOBC/qa-skills --skill test-case-qa-design
 npx skills add RodrigoOBC/qa-skills --skill playwright-pom-standards
 npx skills add RodrigoOBC/qa-skills --skill playwright-cpom-standards
+npx skills add RodrigoOBC/qa-skills --skill playwright-pr-review
 ```
 
 From a local clone, run from this repository's root:
@@ -31,6 +33,7 @@ npx skills add . --skill gherkin-qa-design
 npx skills add . --skill test-case-qa-design
 npx skills add . --skill playwright-pom-standards
 npx skills add . --skill playwright-cpom-standards
+npx skills add . --skill playwright-pr-review
 ```
 
 ## Usage
@@ -65,6 +68,13 @@ See the [food ordering example](skills/test-case-qa-design/assets/food-order-exa
 - **CPOM:** use it when cohesive widgets are reused or need their own interaction boundary. Example: “Use playwright-cpom-standards to automate this recorded flow and reuse the existing filter panel component.”
 
 Use one architecture per change, following the target suite. Both skills separate flow validation from maintainable implementation and keep assertions in specs. Compare the same scenario in [POM](skills/playwright-pom-standards/assets/task-filter-example.md) and [CPOM](skills/playwright-cpom-standards/assets/task-filter-example.md).
+
+### Playwright PR Review
+
+Use this skill to review test automation changes before merging. It supports API (ACA), Web (POM or CPOM), and mixed Playwright suites. It reports actionable findings with severity, evidence, file locations and verification limits; it does not change code or publish comments by default.
+
+- **Review:** “Use playwright-pr-review to review this PR for false positives, lost coverage and flaky tests. Report findings only.”
+- **Description:** “Use playwright-pr-review to review this branch against main and generate a PR description.”
 
 ## Supporting material
 
