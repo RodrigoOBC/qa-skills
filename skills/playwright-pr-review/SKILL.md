@@ -1,6 +1,7 @@
 ---
 name: playwright-pr-review
 description: Review Playwright test automation changes for API and browser suites. Use for pre-merge reviews, test PR reviews, and PR descriptions when Playwright tests, fixtures, clients, page objects, or test configuration change. Not for implementing tests or general application-code reviews.
+license: MIT
 ---
 
 # Playwright PR Review

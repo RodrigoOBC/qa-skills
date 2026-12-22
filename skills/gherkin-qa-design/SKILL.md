@@ -1,6 +1,7 @@
 ---
 name: gherkin-qa-design
 description: Use to design declarative Gherkin examples of expected business behavior from requirements, or to review existing scenarios against business rules and acceptance criteria.
+license: MIT
 ---
 
 # Gherkin QA Design

@@ -1,6 +1,7 @@
 ---
 name: test-case-qa-design
 description: Use to design or review step-by-step QA test cases (CTs) against requirements, with an action and an expected result per step. Use for Step / Expected result or Passo / Resultado esperado tables.
+license: MIT
 ---
 
 # Test Case QA Design

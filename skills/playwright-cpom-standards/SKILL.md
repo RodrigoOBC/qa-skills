@@ -1,6 +1,7 @@
 ---
 name: playwright-cpom-standards
 description: Generate, extend, or review Playwright TypeScript UI tests using Component Page Object Model (CPOM). Use when the project uses CPOM or the user requests scoped, reusable UI components composed by Page Objects (tables, dialogs, widgets). Accepts playwright-cli recordings as evidence. Not for API-only tests.
+license: MIT
 ---
 
 # Playwright Component Page Object Model (CPOM)

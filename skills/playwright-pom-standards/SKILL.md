@@ -1,6 +1,7 @@
 ---
 name: playwright-pom-standards
 description: Generate, extend, or review Playwright TypeScript UI tests using Page Object Model (POM). Use when the project uses page-level locator ownership and actions without a separate component layer, or when the user requests POM. Accepts playwright-cli recordings as evidence. Not for API-only tests.
+license: MIT
 ---
 
 # Playwright Page Object Model (POM)

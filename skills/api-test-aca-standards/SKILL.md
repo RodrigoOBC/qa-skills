@@ -1,6 +1,7 @@
 ---
 name: api-test-aca-standards
 description: Generate, extend, refactor, migrate, and review REST API automated tests in Playwright with TypeScript using API Client Architecture (ACA). Use for API clients, payload builders, fixtures, authentication, assertions, JSON Schema and AJV contract validation, CRUD coverage, and API test maintainability. Not for UI or performance testing alone.
+license: MIT
 ---
 
 # API Test ACA Standards
