@@ -1,18 +1,20 @@
-## What does this implement/fix?
-- Describe behavior, scope and test coverage changed.
+**Title:** [Concise suggested PR title]
+
+## What does this implement/fix (explain changes)?
+- [One line per commit from step 1, preserving commit message]
 
 ## Type of changes
-- [ ] Bugfix
-- [ ] New feature
-- [ ] Breaking change
-- [ ] Test coverage / automation
-- [ ] Refactoring
-- [ ] Documentation / configuration
+What types of changes does this code introduce (*put an `x` in the boxes that apply*):
+- [ ] Bugfix (non-breaking change which fixes an issue)
+- [ ] New feature (non-breaking change which adds functionality)
+- [ ] Breaking change (fix or feature that would cause existing functionality not work as expected)
+- [ ] Documentation Update (if none of the other choices apply)
 
 ## Code quality checks
-- [ ] Build verified
-- [ ] Required terminology verified
-- [ ] SonarLint verified
+- [ ] Your code builds clean without any errors or warnings
+- [ ] You are using approved terminology
+- [ ] You have run Sonarlint in developed code
 
 ## DevOps Work Items
+
 #[work-item-id]

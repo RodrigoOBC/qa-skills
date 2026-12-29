@@ -71,9 +71,9 @@ Use one architecture per change, following the target suite. Both skills separat
 
 ### Playwright PR Review
 
-Use this skill to review test automation changes before merging. It supports API (ACA), Web (POM or CPOM), and mixed Playwright suites. It reports actionable findings with severity, evidence, file locations and verification limits; it does not change code or publish comments by default.
+Use this skill to review test automation changes before merging. It supports API (ACA), Web (POM or CPOM), and mixed Playwright suites. It reports actionable findings with severity, evidence, file locations and verification limits. Every review saves one Markdown file containing the PR description and review report, even if no findings are identified. It does not change code or publish comments by default.
 
-- **Review:** “Use playwright-pr-review to review this PR for false positives, lost coverage and flaky tests. Report findings only.”
+- **Review:** “Use playwright-pr-review to review this PR for false positives, lost coverage and flaky tests. Report findings only in chat and save the review document.”
 - **Description:** “Use playwright-pr-review to review this branch against main and generate a PR description.”
 
 ## Supporting material
