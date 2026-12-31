@@ -9,8 +9,8 @@ Use this architecture only when requested or supported by the target project. If
 
 ## Architecture
 
-- **Components** own locators and interactions for cohesive reusable UI regions (for example, a dialog or table). Root them in a `Locator` supplied by the page; resolve descendants inside that root. Accept dependencies through constructors. Keep components independent of owning Page Objects, test fixtures, and assertions.
-- **Page Objects** represent a screen or workflow. Compose components and expose business-level actions. Own page-specific locators that do not belong to a component, and wire component roots. Do not make a wrapper for every button or input: extract a component only when it models a meaningful region, reuse, or behavior.
+- **Components** own locators and interactions for cohesive reusable UI regions (for example, a dialog or table) or repeated controls with common interaction behavior (for example, a combobox or textbox). Root them in a `Locator` supplied by the page; resolve descendants inside that root when needed. A control component may use the supplied locator directly when it is the interactive element. Accept dependencies through constructors. Keep components independent of owning Page Objects, test fixtures, and assertions.
+- **Page Objects** represent a screen or workflow. Compose components and expose business-level actions. Own page-specific locators that do not belong to a component, and wire component roots. Do not wrap every isolated button or input. Extract meaningful regions and shared control behavior, including repeated controls found within a single page or test flow.
 - Reuse an existing component method before adding one; reuse or extend the Page Object that owns the flow before creating another. Never depend on a second Page Object just to share a widget.
 - **Fixtures** own reusable setup, authentication, data, teardown, and dependency injection. Isolate data and clean up only resources created for the test. If login is the subject of the test, use a fresh unauthenticated context and perform login in the scenario.
 - **Specs** own intent, orchestration, and assertions. Call Page Object methods; put Playwright web-first assertions in the spec. Expose an observation as a read-only locator or method from the Page Object, rather than rebuilding its selector in the test. Do not put assertions in components or pages.
@@ -20,7 +20,7 @@ Use this architecture only when requested or supported by the target project. If
 
 | Best practice | Bad practice to avoid |
 | --- | --- |
-| Model a cohesive UI region with a component when it has meaningful behavior or reuse. Let the Page Object select and inject its root. | Wrap every button and input, or make a component reach into its owning Page Object or accept the whole `Page` to find its own root. |
+| Model cohesive UI regions and repeated controls with shared behavior as components. Let the Page Object select and inject each root. | Wrap isolated controls without meaningful reuse, duplicate the same control class per field, or make a component reach into its owning Page Object or accept the whole `Page` to find its own root. |
 | Resolve descendants within the component root. If two dialogs contain `Save`, scope the button to the intended dialog. | Use a page-wide lookup, `first()`, or a positional index to silence ambiguity instead of identifying the correct instance. |
 | Reuse the same component class across screens. Let each Page Object compose it and expose a screen-level action such as `filterByStatus('Done')`. | Duplicate a filter implementation per screen, import a second Page Object for its widget, or make a spec orchestrate component internals. |
 | Prefer locators users can recognize: `getByRole` with an accessible name, `getByLabel`, or a stable test ID agreed with the project. | Copy transient recording references or rely on DOM depth, CSS classes, XPath, or row position when a stable locator exists. |
@@ -61,10 +61,19 @@ See [Playwright best practices](https://playwright.dev/docs/best-practices) for 
 1. Put interactions that belong to a cohesive reusable UI region in a scoped Component, then compose it in the Page Object. Keep screen-specific interactions in the Page Object. Extend existing objects first.
 2. Reuse fixtures for setup and test data. Translate recorded interactions into object methods; never paste raw CLI output into the final spec. Keep scenario orchestration, fixture usage, Page Object calls, and assertions in the spec. Do not rebuild selectors or perform UI actions directly there.
 3. Prefer Playwright auto-waiting and web-first assertions. Use a targeted URL or response wait only when it is necessary for the behavior; register any one-shot wait before the action. No arbitrary sleeps, forced clicks as a workaround, `test.only`, test order dependencies, or hardcoded secrets.
-4. Run the project's targeted test command in the authorized environment, plus lint/typecheck where available. Do not introduce dependencies or modify CI solely to validate a sample. Report what changed, what was reused, the commands and results, and what remains unverified.
+4. Run the project's targeted test command in the authorized environment, plus lint/typecheck where available. Do not introduce dependencies or modify CI solely to validate a sample. Record the initial validation results for the final report; proceed to the mandatory extraction and self-review steps before reporting completion.
 
-### 4. Self-review before reporting
+### 4. Extract repeated controls before completion (mandatory)
 
+- Throughout flow discovery, temporary validation, and test execution, identify repeated UI control types and interaction patterns in the exercised UI, Page Objects, Component classes, and specs. Do not require repetition across multiple pages or tests: repeated instances within one page, form, class, or scenario are sufficient.
+- After the independent scenario passes, perform a mandatory component-extraction pass over the touched flow. If execution is blocked, still review available evidence for repetition but explicitly mark the result unverified. If repeated controls share interaction behavior, reuse an existing appropriate Component or extract one reusable Component class, then refactor the affected instances to use it before declaring the implementation complete. Do not defer extraction to another task merely because the test already passes.
+- For example, multiple comboboxes on one page must share a suitable `ComboBox` component; multiple textboxes in one form must share a suitable `TextBox` component. Instantiate each with its own stable, scoped locator (such as its label within the form). Preserve business-specific Page Object methods, component boundaries, and the distinct identity of each control. Controls with different behavior must not be forced into an incompatible abstraction just because they have the same role or HTML tag.
+- Do not duplicate an existing compatible component, make a class per field, or just hide raw selectors in generic helpers. Specs must continue to call Page Object methods and assert outcomes rather than interacting with components or selectors directly.
+- Keep the refactor within the affected flow; do not redesign unrelated pages. Preserve assertions, test coverage, and observable behavior. Run the affected tests again after extraction, plus lint/typecheck where available. If execution is blocked, report the blocker and do not claim the refactor has been validated.
+
+### 5. Self-review before reporting
+
+- Confirm that repeated control behavior discovered during execution has been extracted into or consolidated in reusable, scoped Components, even if the repetition was confined to one page, form, class, or spec. Verify affected tests were rerun after any extraction.
 - Check the diff for duplicate specs, components, Page Objects, and fixtures.
 - Verify that selectors stay with the Page Object or scoped Component that owns them.
 - Confirm that the final assertion proves the requested user-visible outcome. If the targeted run was blocked, report the reason and what remains unverified.
